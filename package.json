@@ -23,7 +23,7 @@
     "knip": "6.47.0",
     "lint-staged": "17.6.2",
     "prettier": "3.10.1",
-    "vitest": "5.1.1"
+    "vitest": "5.1.2"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,css,json,jsonc,yaml,yml}": "prettier --write"
