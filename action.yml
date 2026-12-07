@@ -47,10 +47,10 @@ runs:
   steps:
     # pnpm/action-setup's `package_json_file` and setup-node's `node-version-file` are both
     # resolved relative to $GITHUB_WORKSPACE, but our package.json lives under
-    # ${{ github.action_path }} — convert to a workspace-relative path.
+    # $GITHUB_ACTION_PATH — convert to a workspace-relative path.
     - name: Compute workspace-relative package.json path
       id: resolve_path
-      run: echo "package_json=$(realpath --relative-to="$GITHUB_WORKSPACE" "${{ github.action_path }}/package.json")" >> "$GITHUB_OUTPUT"
+      run: echo "package_json=$(realpath --relative-to="$GITHUB_WORKSPACE" "$GITHUB_ACTION_PATH/package.json")" >> "$GITHUB_OUTPUT"
       shell: bash
     - name: Install pnpm
       uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
@@ -69,10 +69,9 @@ runs:
       working-directory: ${{ github.action_path }}
     - name: Generate card
       id: generate
-      run: node "$ACTION_PATH/index.js"
+      run: node "$GITHUB_ACTION_PATH/index.js"
       shell: bash
       env:
-        ACTION_PATH: ${{ github.action_path }}
         INPUT_CARD: ${{ inputs.card }}
         INPUT_OPTIONS: ${{ inputs.options }}
         INPUT_PATH: ${{ inputs.path }}
